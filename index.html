@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>قصة حبنا ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #ff3e6c;
+      --secondary: #9d4edd;
+      --accent: #ffb347;
+      --light: #fff5f7;
+      --dark: #3a0ca3;
+      --success: #2ed573;
+      --danger: #ff4757;
+      --card-bg: rgba(255, 255, 255, 0.18);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--dark));
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .hidden { 
+      display: none !important; 
+    }
+    
+    /* هيدر محسّن */
+    header { 
+      padding: 40px 20px 30px; 
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(5px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .floating-hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    
+    .floating-heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 20px;
+      animation: floatAround 20s linear infinite;
+    }
+    
+    @keyframes floatAround {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(100px, -100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    h1 { 
+      font-size: 2.8rem; 
+      margin-bottom: 10px;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.3);
+      background: linear-gradient(to right, #fff, #ffccd5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      position: relative;
+      display: inline-block;
+    }
+    
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      right: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      border-radius: 3px;
+    }
+    
+    .names {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5rem;
+      margin: 15px 0;
+      color: #fff;
+      text-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+      position: relative;
+      z-index: 1;
+      animation: glow 2s ease-in-out infinite alternate;
+      background: linear-gradient(45deg, #ffd6e7, #ffef9f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 0 15px;
+      display: inline-block;
+    }
+    
+    @keyframes glow {
+      from { text-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+      to { text-shadow: 0 0 30px rgba(255, 215, 0, 0.9), 0 0 40px rgba(255, 215, 0, 0.4); }
+    }
+    
+    /* بطاقات محسنة */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 30px;
+      margin: 25px auto;
+      max-width: 1000px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+    }
+    
+    .card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #fff;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    /* أزرار محسنة */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    button {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.7s;
+    }
+    
+    button:hover::before {
+      left: 100%;
+    }
+    
+    button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
+    }
+    
+    button:active {
+      transform: translateY(0) scale(0.98);
+    }
+    
+    .btn-small {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+    
+    .btn-delete {
+      background: linear-gradient(135deg, var(--danger), #ff6b81);
+    }
+    
+    .btn-upload {
+      background: linear-gradient(135deg, var(--success), #1dd1a1);
+    }
+    
+    .btn-music {
+      background: linear-gradient(135deg, var(--accent), #ff8e53);
+    }
+    
+    .btn-favorite {
+      background: linear-gradient(135deg, #ff9ff3, #f368e0);
+    }
+    
+    /* معرض الصور والفيديوهات */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 25px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      height: 250px;
+      cursor: pointer;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .gallery-item:hover .media-overlay {
+      opacity: 1;
+    }
+    
+    .media-overlay {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 20px;
+    }
+    
+    .media-overlay button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+    
+    .gallery img, .gallery video {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .media-info {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      padding: 15px;
+      color: white;
+      text-align: right;
+      border-radius: 0 0 20px 20px;
+    }
+    
+    /* تحسين منطقة الأحداث */
+    .event-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .event {
+      background: rgba(255, 255, 255, 0.1);
+      border-right: 5px solid var(--primary);
+      padding: 20px;
+      border-radius: 15px;
+      text-align: right;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .event:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-right-color: var(--accent);
+      transform: translateX(-5px);
+    }
+    
+    .event-text {
+      flex: 1;
+      text-align: right;
+    }
+    
+    .event::before {
+      content: '❤️';
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.5;
+      font-size: 1.5rem;
+    }
+    
+    /* رسائل الحب */
+    .message-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 15px 0;
+      text-align: right;
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeIn 0.5s ease;
+      border-right: 4px solid var(--accent);
+    }
+    
+    .message-item:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .message-text {
+      flex: 1;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    
+    .message-date {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-top: 5px;
+      display: block;
+    }
+    
+    /* الموسيقى */
+    .music-player {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 350px;
+      transition: transform 0.3s ease;
+    }
+    
+    .music-player:hover {
+      transform: translateY(-5px);
+    }
+    
+    .music-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .music-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .music-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      padding: 0;
+    }
+    
+    .playlist {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 15px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+    }
+    
+    .playlist-item {
+      padding: 10px;
+      margin: 5px 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.3s;
+    }
+    
+    .playlist-item:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .playlist-item.active {
+      background: rgba(255, 62, 108, 0.3);
+      border-right: 3px solid var(--primary);
+    }
+    
+    /* نافذة الصورة/الفيديو الكبيرة */
+    .media-viewer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      animation: fadeIn 0.3s ease;
+      padding: 20px;
+    }
+    
+    .media-viewer-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+      animation: scaleIn 0.3s ease;
+    }
+    
+    .media-viewer img, .media-viewer video {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 15px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    
+    .close-viewer {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--danger);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* رسائل خاصة */
+    .special-messages {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .special-message-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .special-message-card:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+    
+    .special-message-card::before {
+      content: '💌';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 1.5rem;
+      opacity: 0.5;
+    }
+    
+    .message-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+    
+    /* العداد */
+    #counter {
+      font-size: 1.3rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px 25px;
+      border-radius: 50px;
+      display: inline-block;
+      margin-top: 15px;
+      font-weight: 600;
+      direction: ltr;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+    }
+    
+    .counter-item {
+      display: inline-block;
+      margin: 0 8px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 5px 12px;
+      border-radius: 10px;
+      min-width: 60px;
+    }
+    
+    /* شاشة القفل */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+    }
+    
+    #lock {
+      max-width: 500px;
+      animation: cardEntrance 0.8s ease-out;
+    }
+    
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    #dateBox {
+      padding: 15px 20px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      width: 200px;
+      text-align: center;
+      font-size: 1.2rem;
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      margin: 15px 0;
+      transition: all 0.3s ease;
+      font-family: 'Cairo', sans-serif;
+    }
+    
+    #dateBox:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(255, 62, 108, 0.5);
+      transform: scale(1.05);
+    }
+    
+    /* نافذة الإضافة */
+    .add-window {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      animation: fadeIn 0.3s ease;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    
+    .add-box {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 35px;
+      border-radius: 25px;
+      max-width: 550px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: scaleIn 0.3s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    /* تحسينات الجوال */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem; }
+      .names { font-size: 2rem; }
+      .card { 
+        margin: 15px; 
+        padding: 20px;
+        border-radius: 20px;
+      }
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      button {
+        padding: 12px 25px;
+        font-size: 1rem;
+      }
+      #counter {
+        font-size: 1rem;
+        padding: 12px 20px;
+      }
+      .music-player {
+        max-width: 300px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 10px;
+      }
+      .special-messages {
+        grid-template-columns: 1fr;
+      }
+      .button-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      .button-group button {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+      .names { font-size: 1.6rem; }
+      .card h2 { font-size: 1.5rem; }
+      .music-player {
+        width: 90%;
+        max-width: none;
+      }
+    }
+    
+    /* تذييل الصفحة */
+    footer {
+      padding: 40px 20px;
+      margin-top: 40px;
+      background: rgba(0, 0, 0, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    footer p {
+      margin: 10px 0;
+      opacity: 0.9;
+    }
+    
+    .love-signature {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-top: 15px;
+    }
+    
+    /* تحميل */
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+      transition: opacity 0.5s ease;
+    }
+    
+    .loader h2 {
+      margin-top: 20px;
+      color: white;
+    }
+    
+    .spinner {
+      width: 70px;
+      height: 70px;
+      border: 6px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* قلوب */
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      animation: floatUp 6s linear forwards;
+      pointer-events: none;
+      z-index: 1000;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+    }
+    
+    @keyframes floatUp {
+      0% { 
+        transform: translateY(0) rotate(0deg) scale(0.5); 
+        opacity: 0.5; 
+      }
+      10% { 
+        opacity: 1; 
+        transform: scale(1);
+      }
+      100% { 
+        transform: translateY(-120vh) rotate(360deg) scale(0.5); 
+        opacity: 0; 
+      }
+    }
+    
+    /* تخصيص شريط التمرير */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--primary), var(--secondary));
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(var(--accent), var(--primary));
+    }
+        /* جميع الأنميات السابقة تبقى كما هي مع إضافة هذه */
+    
+    /* زر رفع الموسيقى */
+    .btn-music-upload {
+      background: linear-gradient(135deg, #ff6b6b, #ffa726);
+      color: white;
+    }
+    
+    /* نافذة رفع الموسيقى */
+    .music-upload-window {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.95);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2500;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .music-upload-box {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      padding: 35px;
+      border-radius: 25px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: scaleIn 0.3s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .music-upload-area {
+      border: 4px dashed rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      padding: 50px 20px;
+      text-align: center;
+      margin: 20px 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .music-upload-area:hover {
+      border-color: #ffcc00;
+      background: rgba(255, 255, 255, 0.15);
+      transform: scale(1.02);
+    }
+    
+    .music-upload-area i {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      display: block;
+      color: #ffcc00;
+    }
+    
+    /* قسم النسخ الاحتياطي */
+    .backup-section {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 20px;
+      margin-top: 30px;
+      border-left: 5px solid #4cd964;
+    }
+    
+    .backup-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .backup-option {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .backup-option:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-5px);
+    }
+    
+    .backup-option i {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+    
+    /* كلمات حب إضافية */
+    .quick-love-words {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .love-word-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      text-align: center;
+    }
+    
+    .love-word-btn:hover {
+      background: rgba(255, 107, 107, 0.2);
+      border-color: #ff6b6b;
+      transform: scale(1.05);
+    }
+    
+    /* رسالة التحميل */
+    .upload-progress {
+      margin: 20px 0;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+    }
+    
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div id="loader" class="loader">
+  <div class="spinner"></div>
+  <h2>جاري تحميل قصة حبنا... ❤️</h2>
+</div>
+
+<!-- شاشة القفل -->
+<div id="lock" class="lock-screen">
+  <div class="card">
+    <h1>🎁 مفاجأة خاصة جداً</h1>
+    <p>هذا الموقع مخصص ليوم واحد فقط في السنة ❤️</p>
+    <p style="margin: 20px 0; font-size: 1.2rem;">يوم ميلاد أجمل إنسانة في حياتي</p>
+    <input type="text" id="dateBox" placeholder="أدخل 20/6" />
+    <br><br>
+    <button onclick="unlock()"><i class="fas fa-lock-open"></i> فتح المفاجأة</button>
+    <p id="error"></p>
+    <div style="margin-top: 30px; font-size: 0.95rem; opacity: 0.9;">
+      <p><i class="fas fa-heart" style="color: var(--primary);"></i> للتي جعلت حياتي أجمل...</p>
+      <p><i class="fas fa-star" style="color: var(--accent);"></i> حبيبتي نيفين...</p>
+    </div>
+  </div>
+</div>
+
+<!-- المحتوى الرئيسي -->
+<div id="content" class="hidden">
+  <!-- مشغل الموسيقى -->
+  <div id="musicPlayer" class="music-player">
+    <div class="music-header">
+      <h3><i class="fas fa-music"></i> قائمة أغانينا</h3>
+      <button class="btn-small" onclick="toggleMusicPlayer()"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="nowPlaying">
+      <p>لا يوجد أغنية تعمل حالياً</p>
+    </div>
+    <div class="music-controls">
+      <button class="music-btn" onclick="playPrev()"><i class="fas fa-step-backward"></i></button>
+      <button class="music-btn" onclick="togglePlay()" id="playBtn"><i class="fas fa-play"></i></button>
+      <button class="music-btn" onclick="playNext()"><i class="fas fa-step-forward"></i></button>
+      <button class="music-btn" onclick="toggleMute()" id="muteBtn"><i class="fas fa-volume-up"></i></button>
+    </div>
+    <div class="playlist" id="playlist">
+      <!-- قائمة الأغاني تضاف هنا ديناميكياً -->
+    </div>
+  </div>
+
+  <!-- هيدر -->
+  <header>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="header-content">
+      <h1>قصة حبنا 💕</h1>
+      <div class="names">يسّى ❤️ نيفين</div>
+      <p id="counter">⏳ يتم حساب وقت حبنا...</p>
+      <p style="margin-top: 15px; font-size: 1.2rem; max-width: 800px; margin-right: auto; margin-left: auto;">
+        "كل يوم معاكي هو فصل جديد في أجمل قصة عشتها في حياتي"
+      </p>
+      
+      <!-- أزرار التحكم -->
+      <div class="button-group" style="margin-top: 30px;">
+        <button onclick="openAddWindow()"><i class="fas fa-plus-circle"></i> أضف ذكرى جديدة</button>
+        <button class="btn-upload" onclick="backupMemories()"><i class="fas fa-save"></i> نسخ احتياطي</button>
+        <button class="btn-music" onclick="toggleMusicPlayer()"><i class="fas fa-music"></i> الموسيقى</button>
+        <button class="btn-favorite" onclick="showRandomMessage()"><i class="fas fa-gift"></i> رسالة عشوائية</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- روم الذكريات -->
+  <div class="card" id="memories-section">
+    <h2><i class="fas fa-camera"></i> روم الذكريات</h2>
+    <p style="margin-bottom: 20px; opacity: 0.9;">لحظاتنا الجميلة - اضغطي على أي صورة لتكبيرها</p>
+    
+    <!-- صور ثابتة -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px;">
+      <div class="gallery-item" onclick="viewMedia('photo1.jpg', 'صورة ذكرى جميلة', 'image')">
+        <img src="photo1.jpg" alt="ذكرانا الجميلة" 
+             onerror="this.src='https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+        <div class="media-info">أول ذكرى سعيدة ❤️</div>
+      </div>
+      <div class="gallery-item" onclick="viewMedia('photo2.jpg', 'لحظة رومانسية', 'image')">
+        <img src="photo2.jpg" alt="ذكرانا الجميلة" 
+             onerror="this.src='https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+        <div class="media-info">لحظة لا تنسى ✨</div>
+      </div>
+    </div>
+    
+    <div class="gallery" id="memoriesGallery">
+      <!-- الصور تضاف هنا ديناميكياً -->
+    </div>
+    <div class="button-group">
+      <button onclick="openAddWindow('photo')"><i class="fas fa-image"></i> إضافة صورة جديدة</button>
+      <button onclick="openAddWindow('photo', true)"><i class="fas fa-images"></i> إضافة عدة صور</button>
+    </div>
+  </div>
+
+  <!-- روم الفيديوهات -->
+  <div class="card" id="videos-section">
+    <h2><i class="fas fa-video"></i> روم الفيديوهات</h2>
+    <p style="margin-bottom: 20px; opacity: 0.9;">لحظاتنا تتكلم عن حبنا - اضغطي على أي فيديو لتكبيرة</p>
+    
+    <div class="gallery" id="videosGallery">
+      <!-- الفيديوهات تضاف هنا ديناميكياً -->
+    </div>
+    <div class="button-group">
+      <button onclick="openAddWindow('video')"><i class="fas fa-video"></i> إضافة فيديو جديد</button>
+    </div>
+  </div>
+
+  <!-- رسائل خاصة -->
+  <div class="card" id="specialMessages-section">
+    <h2><i class="fas fa-envelope"></i> رسائل خاصة من القلب</h2>
+    <p style="margin-bottom: 20px; opacity: 0.9;">رسائل مليئة بالحب لكِ يا حبيبتي</p>
+    
+    <div class="special-messages" id="specialMessagesList">
+      <!-- الرسائل الخاصة تضاف هنا ديناميكياً -->
+    </div>
+    <div class="button-group">
+      <button onclick="addSpecialMessage()"><i class="fas fa-heart"></i> أضف رسالة جديدة</button>
+      <button onclick="showRandomMessage()"><i class="fas fa-random"></i> رسالة عشوائية</button>
+    </div>
+  </div>
+
+  <!-- خط الزمن -->
+  <div class="card" id="events-section">
+    <h2><i class="fas fa-history"></i> خط الزمن الجميل</h2>
+    <p style="margin-bottom: 20px; opacity: 0.9;">أهم المحطات في رحلتنا معاً</p>
+    <div class="event-container" id="eventsList">
+      <!-- الأحداث تضاف هنا ديناميكياً -->
+    </div>
+    <div class="button-group">
+      <button onclick="openAddWindow('event')"><i class="fas fa-calendar-plus"></i> إضافة حدث جديد</button>
+    </div>
+  </div>
+
+  <!-- كلمات من القلب -->
+  <div class="card" id="messages-section">
+    <h2><i class="fas fa-comment-heart"></i> كلمات من القلب</h2>
+    <p style="margin-bottom: 20px; opacity: 0.9;">كل ما قلبه بيقولوا لكِ</p>
+    <div id="loveMessages">
+      <!-- كلمات الحب تضاف هنا ديناميكياً -->
+    </div>
+    <div class="button-group">
+      <button onclick="openAddWindow('message')"><i class="fas fa-edit"></i> أضف كلمة حب</button>
+      <button onclick="addQuickMessage()"><i class="fas fa-bolt"></i> كلمة سريعة</button>
+    </div>
+  </div>
+
+  <!-- المفاجأة -->
+  <div class="card">
+    <h2><i class="fas fa-surprise"></i> مفاجأة خاصة</h2>
+    <p style="margin-bottom: 20px;">اضغطي هنا علشان تسمعي اللي قلبي بيقولوا...</p>
+    <div class="button-group">
+      <button onclick="bigSurprise()"><i class="fas fa-heartbeat"></i> اضغطي هنا 🥹</button>
+      <button onclick="playLoveSong()"><i class="fas fa-music"></i> أغنية حب</button>
+    </div>
+    <div id="surpriseMsg" style="margin-top: 20px;"></div>
+  </div>
+
+  <footer>
+    <p>صنع بكل الحب ❤️ لـ نيفين - أجمل إنسان في حياتي</p>
+    <p style="font-size: 0.95rem; margin-top: 10px;">يمكنك إضافة، تعديل، وحذف أي ذكرى تريدينها!</p>
+    <div class="love-signature">إلى الأبد... يسّى</div>
+    <div style="margin-top: 20px; opacity: 0.7; font-size: 0.8rem;">
+      <p>© 2024 قصة حبنا - كل الحقوق محفوظة للحب ❤️</p>
+    </div>
+  </footer>
+</div>
+
+<!-- نافذة العرض الكبيرة للوسائط -->
+<div id="mediaViewer" class="media-viewer hidden">
+  <div class="media-viewer-content">
+    <button class="close-viewer" onclick="closeMediaViewer()"><i class="fas fa-times"></i></button>
+    <img id="viewerImage" src="" alt="" class="hidden">
+    <video id="viewerVideo" controls class="hidden"></video>
+    <div id="viewerCaption" style="color: white; text-align: center; margin-top: 20px; font-size: 1.2rem;"></div>
+  </div>
+</div>
+
+<!-- نافذة الإضافة -->
+<div id="addWindow" class="add-window hidden">
+  <div class="add-box">
+    <h3><i class="fas fa-plus-circle"></i> أضف ذكرى جديدة</h3>
+    
+    <select id="addType" onchange="changeAddType()" style="width: 100%; padding: 12px; border-radius: 10px; margin-bottom: 20px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';">
+      <option value="photo">📸 صورة</option>
+      <option value="video">🎥 فيديو</option>
+      <option value="event">🕰️ حدث</option>
+      <option value="message">💝 كلمة حب</option>
+      <option value="special">💌 رسالة خاصة</option>
+    </select>
+    
+    <!-- الحقول الديناميكية -->
+    <div id="formFields"></div>
+    
+    <div class="button-group" style="margin-top: 25px;">
+      <button onclick="addMemory()" id="addButton"><i class="fas fa-check"></i> إضافة</button>
+      <button class="btn-delete" onclick="closeAddWindow()"><i class="fas fa-times"></i> إلغاء</button>
+    </div>
+  </div>
+</div>
+<!-- باقي الموقع يبقى كما هو -->
+
+<!-- نافذة رفع الموسيقى -->
+<div id="musicUploadWindow" class="music-upload-window hidden">
+  <div class="music-upload-box">
+    <h2><i class="fas fa-music"></i> رفع أغنية من تليفونك</h2>
+    
+    <div class="music-upload-area" onclick="document.getElementById('musicFileInput').click()" id="musicUploadArea">
+      <i class="fas fa-cloud-upload-alt"></i>
+      <h3>انقري لرفع أغنية من تليفونك</h3>
+      <p>أو اسحبي وأفلتي الأغنية هنا</p>
+      <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 10px;">
+        يدعم: MP3, WAV, M4A, OGG
+      </p>
+    </div>
+    
+    <input type="file" id="musicFileInput" accept="audio/*" style="display:none" onchange="handleMusicUpload(event)">
+    
+    <div id="musicUploadInfo" class="upload-progress hidden">
+      <div class="progress-text">
+        <span id="musicFileName"></span>
+        <span id="musicFileSize"></span>
+      </div>
+      <div class="progress-bar" style="height: 10px; background: rgba(255,255,255,0.2); border-radius: 5px; overflow: hidden;">
+        <div id="musicUploadProgress" style="height: 100%; background: linear-gradient(90deg, #4cd964, #5ac8fa); width: 0%; transition: width 0.3s;"></div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 25px;">
+      <input type="text" id="musicTitle" placeholder="عنوان الأغنية *" required style="width: 100%; padding: 15px; border-radius: 12px; margin-bottom: 15px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo'; font-size: 1rem;">
+      <input type="text" id="musicArtist" placeholder="اسم المغني أو الفنان" style="width: 100%; padding: 15px; border-radius: 12px; margin-bottom: 15px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo'; font-size: 1rem;">
+      <textarea id="musicDescription" placeholder="وصف الأغنية أو ذكرى مرتبطة بيها..." style="width: 100%; padding: 15px; border-radius: 12px; min-height: 100px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo'; font-size: 1rem;"></textarea>
+    </div>
+    
+    <div class="button-group" style="margin-top: 30px;">
+      <button onclick="uploadMusicFile()" id="uploadMusicBtn" style="flex: 1;">
+        <i class="fas fa-upload"></i> رفع الأغنية
+      </button>
+      <button class="btn-delete" onclick="closeMusicUpload()" style="flex: 1;">
+        <i class="fas fa-times"></i> إلغاء
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- قسم النسخ الاحتياطي في الفوتر -->
+<div id="backupSection" class="backup-section hidden">
+  <h2><i class="fas fa-save"></i> النسخ الاحتياطي والاستعادة</h2>
+  <p>احفظي كل ذكرياتنا في مكان آمن أو استعيديها متى ما أردتِ</p>
+  
+  <div class="backup-options">
+    <div class="backup-option" onclick="backupMemories()">
+      <i class="fas fa-download" style="color: #4cd964;"></i>
+      <h3>نسخ احتياطي</h3>
+      <p>احفظي كل الذكريات في ملف</p>
+    </div>
+    
+    <div class="backup-option" onclick="restoreMemories()">
+      <i class="fas fa-upload" style="color: #5ac8fa;"></i>
+      <h3>استعادة</h3>
+      <p>ارجعي الذكريات من ملف سابق</p>
+    </div>
+    
+    <div class="backup-option" onclick="showBackupInfo()">
+      <i class="fas fa-info-circle" style="color: #ffcc00;"></i>
+      <h3>معلومات النسخ</h3>
+      <p>شوفي تفاصيل النسخ الاحتياطي</p>
+    </div>
+  </div>
+</div>
+<script>
+// ========== المتغيرات العامة ==========
+const herName = 'نيفين';
+const ourDate = '2025-07-14T00:00:00';
+let currentUser = 'يسّى';
+
+// البيانات
+let memories = {
+  photos: [],
+  videos: [],
+  events: [],
+  messages: [],
+  specialMessages: [],
+  music: []
+};
+
+// الموسيقى
+let audio = null;
+let currentSongIndex = -1;
+let isMusicPlaying = false;
+let isMusicMuted = false;
+let musicPlayerVisible = true;
+
+// وسائط مؤقتة
+let selectedFiles = [];
+let mediaPreviews = [];
+
+// ========== التهيئة ==========
+window.addEventListener('load', function() {
+  // إنشاء قلوب عائمة في الخلفية
+  createFloatingHearts();
+  
+  // تحميل الذكريات
+  setTimeout(() => {
+    document.getElementById('loader').style.opacity = '0';
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 500);
+    
+    // تحميل البيانات
+    loadMemories();
+    
+    // تهيئة الموسيقى
+    initMusicPlayer();
+    
+    // بدء مطر القلوب
+    startHeartsRain();
+    
+    // بدء العداد
+    startCounter();
+    
+    // عرض رسالة ترحيب
+    setTimeout(() => {
+      if (memories.photos.length > 0) {
+        showNotification(`مرحباً بعودتك يا ${herName}! 💖`, 'success');
+      }
+    }, 2000);
+  }, 2000);
+});
+
+// ========== شاشة القفل ==========
+function unlock() {
+  const v = document.getElementById('dateBox').value.trim();
+  const validDates = ['20/6', '20\\6', '٢٠/٦', '٢٠\\٦', '20-6', '20.6', '٢٠-٦', '٢٠.٦'];
+  
+  if (validDates.includes(v)) {
+    document.getElementById('lock').style.animation = 'fadeOut 0.8s forwards';
+    document.getElementById('error').innerText = '';
+    
+    // تأثيرات
+    for(let i = 0; i < 30; i++) {
+      setTimeout(() => createHeart(), i * 100);
+    }
+    
+    setTimeout(() => {
+      document.getElementById('lock').classList.add('hidden');
+      document.getElementById('content').classList.remove('hidden');
+      
+      // تشغيل الموسيقى
+      if (memories.music.length > 0) {
+        playSong(0);
+      }
+      
+      // عرض رسالة ترحيب خاصة
+      showSpecialMessage(`مرحباً بكِ يا ${herName} في عالم حبنا الخاص! 💖\n\nاليوم هو يومك المميز، أتمنى لكِ يوماً سعيداً مليئاً بالحب والسعادة.`);
+      
+    }, 800);
+    
+  } else {
+    document.getElementById('error').innerText = 'هذا ليس اليوم المحدد! جربي 20/6 💔';
+    document.getElementById('dateBox').style.borderColor = 'var(--danger)';
+    document.getElementById('dateBox').style.animation = 'shake 0.5s';
+    
+    setTimeout(() => {
+      document.getElementById('dateBox').style.animation = '';
+      document.getElementById('dateBox').style.borderColor = 'rgba(255, 255, 255, 0.3)';
+    }, 500);
+  }
+}
+
+// ========== إدارة الذكريات ==========
+function loadMemories() {
+  try {
+    const saved = localStorage.getItem('ourLoveMemories_v2');
+    if (saved) {
+      memories = JSON.parse(saved);
+      console.log('تم تحميل الذكريات:', memories);
+    }
+  } catch (e) {
+    console.log('خطأ في تحميل الذكريات:', e);
+  }
+  
+  // تحميل بيانات افتراضية إذا لم توجد
+  loadDefaultData();
+  
+  // عرض البيانات
+  displayAllMemories();
+}
+
+function saveMemories() {
+  try {
+    localStorage.setItem('ourLoveMemories_v2', JSON.stringify(memories));
+    console.log('تم حفظ الذكريات');
+  } catch (e) {
+    console.log('خطأ في حفظ الذكريات:', e);
+  }
+}
+
+function loadDefaultData() {
+  // كلمات حب افتراضية
+  if (memories.messages.length === 0) {
+    memories.messages = [
+      { id: 1, text: "إنتي النور اللي جاب السعادة لقلبي", date: getCurrentDate(), author: currentUser },
+      { id: 2, text: "كل يوم معاكي هو أجمل هدية", date: getCurrentDate(), author: currentUser },
+      { id: 3, text: "بحبك أكتر من أي حاجة في الدنيا", date: getCurrentDate(), author: currentUser }
+    ];
+  }
+  
+  // رسائل خاصة افتراضية
+  if (memories.specialMessages.length === 0) {
+    memories.specialMessages = [
+      { id: 1, title: "رسالة الصباح", content: "صباح الخير يا حبيبتي، أتمنى لكِ يوماً جميلاً مليئاً بالفرح ❤️", icon: "🌅" },
+      { id: 2, title: "رسالة المساء", content: "مساء الحب والعشق، كيف كان يومك يا أجمل إنسانة؟ 🌙", icon: "🌙" },
+      { id: 3, title: "رسالة قبل النوم", content: "أحلام سعيدة يا حبيبتي، ربنا يخليكِ لي ويسعدكِ دائماً 💤", icon: "💤" },
+      { id: 4, title: "رسالة مفاجئة", content: "بفكر فيكِ كل ثانية، وحشتيني حتى لو مازلنا مع بعض! 💝", icon: "🎁" }
+    ];
+  }
+  
+  // أحداث افتراضية
+  if (memories.events.length === 0) {
+    memories.events = [
+      { id: 1, title: "أول مرة تقابلنا", date: "14 يوليو 2025", description: "اليوم اللي حياتي اتبدلت للأفضل", important: true },
+      { id: 2, title: "أول ضحكة مع بعض", date: "20 يوليو 2025", description: "أجمل ضحكة في حياتي", important: true }
+    ];
+  }
+  
+  // موسيقى افتراضية
+  if (memories.music.length === 0) {
+    memories.music = [
+      { id: 1, title: "أغنية حبنا", url: "love.mp3", artist: "يسّى", favorite: true },
+      { id: 2, title: "موسيقى رومانسية", url: "romantic.mp3", artist: "يسّى", favorite: true }
+    ];
+  }
+}
+
+function displayAllMemories() {
+  displayPhotos();
+  displayVideos();
+  displayEvents();
+  displayMessages();
+  displaySpecialMessages();
+  displayPlaylist();
+}
+
+// ========== عرض الصور ==========
+function displayPhotos() {
+  const gallery = document.getElementById('memoriesGallery');
+  gallery.innerHTML = '';
+  
+  if (memories.photos.length === 0) {
+    gallery.innerHTML = `
+      <div style="grid-column:1/-1; padding:40px; opacity:0.7; text-align:center;">
+        <i class="fas fa-image" style="font-size:3rem; margin-bottom:15px;"></i>
+        <p>مافيش صور لسة.. اضيفي أول صورة! 💖</p>
+      </div>
+    `;
+    return;
+  }
+  
+  memories.photos.forEach((photo, index) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.onclick = () => viewMedia(photo.data || photo.url, photo.description || 'صورة ذكرى', 'image');
+    
+    const img = document.createElement('img');
+    img.src = photo.data || photo.url || getDefaultImage();
+    img.alt = photo.description || 'صورة ذكرى';
+    img.onerror = function() {
+      this.src = getDefaultImage();
+    };
+    
+    const overlay = document.createElement('div');
+    overlay.className = 'media-overlay';
+    
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'btn-small btn-delete';
+    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+    deleteBtn.onclick = (e) => {
+      e.stopPropagation();
+      deleteMemory('photos', index);
+    };
+    
+    const downloadBtn = document.createElement('button');
+    downloadBtn.className = 'btn-small btn-upload';
+    downloadBtn.innerHTML = '<i class="fas fa-download"></i>';
+    downloadBtn.onclick = (e) => {
+      e.stopPropagation();
+      downloadMedia(photo.data || photo.url, photo.description || 'صورة');
+    };
+    
+    overlay.appendChild(deleteBtn);
+    overlay.appendChild(downloadBtn);
+    
+    const info = document.createElement('div');
+    info.className = 'media-info';
+    info.innerHTML = `
+      <div>${photo.description || 'صورة ذكرى'}</div>
+      <small>${photo.date || ''}</small>
+    `;
+    
+    item.appendChild(img);
+    item.appendChild(overlay);
+    item.appendChild(info);
+    gallery.appendChild(item);
+  });
+}
+
+// ========== عرض الفيديوهات ==========
+function displayVideos() {
+  const gallery = document.getElementById('videosGallery');
+  gallery.innerHTML = '';
+  
+  if (memories.videos.length === 0) {
+    gallery.innerHTML = `
+      <div style="grid-column:1/-1; padding:40px; opacity:0.7; text-align:center;">
+        <i class="fas fa-video" style="font-size:3rem; margin-bottom:15px;"></i>
+        <p>مافيش فيديوهات لسة.. اضيفي أول فيديو! 🎥</p>
+      </div>
+    `;
+    return;
+  }
+  
+  memories.videos.forEach((video, index) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.onclick = () => viewMedia(video.data || video.url, video.description || 'فيديو ذكرى', 'video');
+    
+    const videoElem = document.createElement('video');
+    videoElem.muted = true;
+    videoElem.innerHTML = 'متصفحك لا يدعم تشغيل الفيديو.';
+    
+    if (video.data) {
+      videoElem.src = video.data;
+    } else if (video.url) {
+      const source = document.createElement('source');
+      source.src = video.url;
+      source.type = 'video/mp4';
+      videoElem.appendChild(source);
+    }
+    
+    const overlay = document.createElement('div');
+    overlay.className = 'media-overlay';
+    
+    const playBtn = document.createElement('button');
+    playBtn.className = 'btn-small';
+    playBtn.innerHTML = '<i class="fas fa-play"></i>';
+    playBtn.onclick = (e) => {
+      e.stopPropagation();
+      viewMedia(video.data || video.url, video.description || 'فيديو ذكرى', 'video');
+    };
+    
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'btn-small btn-delete';
+    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+    deleteBtn.onclick = (e) => {
+      e.stopPropagation();
+      deleteMemory('videos', index);
+    };
+    
+    overlay.appendChild(playBtn);
+    overlay.appendChild(deleteBtn);
+    
+    const info = document.createElement('div');
+    info.className = 'media-info';
+    info.innerHTML = `
+      <div>${video.description || 'فيديو ذكرى'}</div>
+      <small>${video.date || ''}</small>
+    `;
+    
+    item.appendChild(videoElem);
+    item.appendChild(overlay);
+    item.appendChild(info);
+    gallery.appendChild(item);
+  });
+}
+
+// ========== عرض الرسائل الخاصة ==========
+function displaySpecialMessages() {
+  const container = document.getElementById('specialMessagesList');
+  container.innerHTML = '';
+  
+  if (memories.specialMessages.length === 0) {
+    container.innerHTML = `
+      <div style="grid-column:1/-1; padding:40px; opacity:0.7; text-align:center;">
+        <i class="fas fa-envelope" style="font-size:3rem; margin-bottom:15px;"></i>
+        <p>مافيش رسائل خاصة لسة.. اضيفي أول رسالة! 💌</p>
+      </div>
+    `;
+    return;
+  }
+  
+  memories.specialMessages.forEach((message, index) => {
+    const card = document.createElement('div');
+    card.className = 'special-message-card';
+    card.onclick = () => showSpecialMessage(message.content);
+    
+    card.innerHTML = `
+      <div class="message-icon">${message.icon || '💌'}</div>
+      <h3>${message.title || 'رسالة خاصة'}</h3>
+      <p>${message.content.substring(0, 60)}${message.content.length > 60 ? '...' : ''}</p>
+      <div style="margin-top: 15px;">
+        <button class="btn-small" onclick="editSpecialMessage(${index}); event.stopPropagation();">
+          <i class="fas fa-edit"></i>
+        </button>
+        <button class="btn-small btn-delete" onclick="deleteMemory('specialMessages', ${index}); event.stopPropagation();">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+    `;
+    
+    container.appendChild(card);
+  });
+}
+
+// ========== عرض الأحداث ==========
+function displayEvents() {
+  const eventsList = document.getElementById('eventsList');
+  eventsList.innerHTML = '';
+  
+  if (memories.events.length === 0) {
+    eventsList.innerHTML = `
+      <div style="padding:40px; opacity:0.7; text-align:center;">
+        <i class="fas fa-history" style="font-size:3rem; margin-bottom:15px;"></i>
+        <p>مافيش أحداث لسة.. اضيفي أول حدث! 🕰️</p>
+      </div>
+    `;
+    return;
+  }
+  
+  // ترتيب الأحداث حسب التاريخ (الأحدث أولاً)
+  const sortedEvents = [...memories.events].sort((a, b) => new Date(b.date) - new Date(a.date));
+  
+  sortedEvents.forEach((event, index) => {
+    const eventDiv = document.createElement('div');
+    eventDiv.className = 'event';
+    eventDiv.onclick = () => showEventDetails(event);
+    
+    if (event.important) {
+      eventDiv.style.borderRightColor = 'var(--accent)';
+      eventDiv.style.background = 'rgba(255, 179, 71, 0.1)';
+    }
+    
+    const textDiv = document.createElement('div');
+    textDiv.className = 'event-text';
+    textDiv.innerHTML = `
+      <strong>${event.title || 'حدث جديد'}</strong>
+      <br>
+      <small>${event.description || 'تفاصيل الحدث'}</small>
+      <br>
+      <small style="opacity:0.7"><i class="far fa-calendar"></i> ${event.date || ''}</small>
+    `;
+    
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'btn-small btn-delete';
+    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+    deleteBtn.onclick = (e) => {
+      e.stopPropagation();
+      deleteMemory('events', index);
+    };
+    
+    eventDiv.appendChild(textDiv);
+    eventDiv.appendChild(deleteBtn);
+    eventsList.appendChild(eventDiv);
+  });
+}
+
+// ========== عرض كلمات الحب ==========
+function displayMessages() {
+  const messagesDiv = document.getElementById('loveMessages');
+  messagesDiv.innerHTML = '';
+  
+  if (memories.messages.length === 0) {
+    messagesDiv.innerHTML = `
+      <div style="padding:40px; opacity:0.7; text-align:center;">
+        <i class="fas fa-comment-heart" style="font-size:3rem; margin-bottom:15px;"></i>
+        <p>مافيش كلمات حب لسة.. اضيفي أول كلمة! 💝</p>
+      </div>
+    `;
+    return;
+  }
+  
+  // ترتيب الرسائل حسب التاريخ (الأحدث أولاً)
+  const sortedMessages = [...memories.messages].sort((a, b) => new Date(b.date) - new Date(a.date));
+  
+  sortedMessages.forEach((message, index) => {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'message-item';
+    
+    const textDiv = document.createElement('div');
+    textDiv.className = 'message-text';
+    textDiv.innerHTML = `
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+        <div style="width: 40px; height: 40px; background: linear-gradient(var(--primary), var(--secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div>
+          <strong>${message.author || currentUser}</strong>
+          <div class="message-date"><i class="far fa-clock"></i> ${message.date || ''}</div>
+        </div>
+      </div>
+      "${message.text}"
+    `;
+    
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'btn-small btn-delete';
+    deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+    deleteBtn.onclick = (e) => {
+      e.stopPropagation();
+      deleteMemory('messages', index);
+    };
+    
+    messageDiv.appendChild(textDiv);
+    messageDiv.appendChild(deleteBtn);
+    messagesDiv.appendChild(messageDiv);
+  });
+}
+
+// ========== مشغل الموسيقى ==========
+function initMusicPlayer() {
+  // إنشاء عنصر الصوت
+  audio = new Audio();
+  audio.addEventListener('ended', playNext);
+  
+  // عرض قائمة التشغيل
+  displayPlaylist();
+}
+
+function displayPlaylist() {
+  const playlist = document.getElementById('playlist');
+  playlist.innerHTML = '';
+  
+  if (memories.music.length === 0) {
+    playlist.innerHTML = `
+      <div style="padding:20px; text-align:center; opacity:0.7;">
+        <i class="fas fa-music" style="font-size:2rem; margin-bottom:10px;"></i>
+        <p>مافيش أغاني في قائمة التشغيل</p>
+      </div>
+    `;
+    return;
+  }
+  
+  memories.music.forEach((song, index) => {
+    const item = document.createElement('div');
+    item.className = `playlist-item ${index === currentSongIndex ? 'active' : ''}`;
+    item.onclick = () => playSong(index);
+    
+    item.innerHTML = `
+      <i class="fas fa-music" style="color: ${song.favorite ? 'var(--accent)' : 'rgba(255,255,255,0.5)'};"></i>
+      <div style="flex:1;">
+        <div>${song.title || 'أغنية'}</div>
+        <small style="opacity:0.7">${song.artist || ''}</small>
+      </div>
+      ${song.favorite ? '<i class="fas fa-heart" style="color: var(--accent);"></i>' : ''}
+    `;
+    
+    playlist.appendChild(item);
+  });
+}
+
+function playSong(index) {
+  if (index < 0 || index >= memories.music.length) return;
+  
+  currentSongIndex = index;
+  const song = memories.music[index];
+  
+  try {
+    audio.src = song.url || '';
+    audio.play();
+    isMusicPlaying = true;
+    
+    document.getElementById('playBtn').innerHTML = '<i class="fas fa-pause"></i>';
+    document.getElementById('nowPlaying').innerHTML = `
+      <strong>${song.title || 'أغنية'}</strong>
+      <br>
+      <small>${song.artist || ''}</small>
+    `;
+    
+    // تحديث قائمة التشغيل
+    displayPlaylist();
+    
+  } catch (e) {
+    console.log('خطأ في تشغيل الموسيقى:', e);
+    showNotification('تعذر تشغيل الموسيقى', 'error');
+  }
+}
+
+function togglePlay() {
+  if (!audio.src) {
+    if (memories.music.length > 0) {
+      playSong(0);
+    }
+    return;
+  }
+  
+  if (isMusicPlaying) {
+    audio.pause();
+    document.getElementById('playBtn').innerHTML = '<i class="fas fa-play"></i>';
+  } else {
+    audio.play();
+    document.getElementById('playBtn').innerHTML = '<i class="fas fa-pause"></i>';
+  }
+  
+  isMusicPlaying = !isMusicPlaying;
+}
+
+function toggleMute() {
+  isMusicMuted = !isMusicMuted;
+  audio.muted = isMusicMuted;
+  
+  document.getElementById('muteBtn').innerHTML = isMusicMuted ? 
+    '<i class="fas fa-volume-mute"></i>' : 
+    '<i class="fas fa-volume-up"></i>';
+}
+
+function playNext() {
+  if (memories.music.length === 0) return;
+  
+  let nextIndex = currentSongIndex + 1;
+  if (nextIndex >= memories.music.length) nextIndex = 0;
+  
+  playSong(nextIndex);
+}
+
+function playPrev() {
+  if (memories.music.length === 0) return;
+  
+  let prevIndex = currentSongIndex - 1;
+  if (prevIndex < 0) prevIndex = memories.music.length - 1;
+  
+  playSong(prevIndex);
+}
+
+function toggleMusicPlayer() {
+  musicPlayerVisible = !musicPlayerVisible;
+  document.getElementById('musicPlayer').classList.toggle('hidden', !musicPlayerVisible);
+}
+
+function addMusic() {
+  const url = prompt('أدخل رابط الأغنية (MP3):');
+  const title = prompt('عنوان الأغنية:') || 'أغنية جديدة';
+  const artist = prompt('اسم الفنان:') || currentUser;
+  
+  if (url) {
+    memories.music.push({
+      id: Date.now(),
+      title,
+      artist,
+      url,
+      favorite: true
+    });
+    
+    saveMemories();
+    displayPlaylist();
+    showNotification('تمت إضافة الأغنية بنجاح!', 'success');
+  }
+}
+
+// ========== نافذة الإضافة ==========
+function openAddWindow(type = 'photo', multiple = false) {
+  document.getElementById('addWindow').classList.remove('hidden');
+  
+  // إعداد النوع
+  const typeSelect = document.getElementById('addType');
+  typeSelect.value = type;
+  
+  // تغيير النوع
+  changeAddType();
+  
+  // إذا كانت إضافة متعددة
+  if (multiple) {
+    document.getElementById('fileInput').setAttribute('multiple', 'multiple');
+  } else {
+    document.getElementById('fileInput').removeAttribute('multiple');
+  }
+  
+  // تنظيف الحقول
+  selectedFiles = [];
+  mediaPreviews = [];
+}
+
+function changeAddType() {
+  const type = document.getElementById('addType').value;
+  const formFields = document.getElementById('formFields');
+  
+  let fieldsHTML = '';
+  
+  switch(type) {
+    case 'photo':
+      fieldsHTML = `
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()" id="uploadArea">
+          <div style="font-size: 4rem;">📸</div>
+          <h4>انقري لرفع صورة من تليفونك</h4>
+          <p>أو اسحبي وأفلتي الصور هنا</p>
+          <p style="font-size: 0.8rem; opacity: 0.8;">يمكنك رفع أكثر من صورة مرة واحدة</p>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" multiple style="display:none" onchange="handleFileSelect(event)">
+        <div id="previewContainer" style="margin-top: 20px;"></div>
+        <input type="text" id="addTitle" placeholder="عنوان الصورة (اختياري)" style="width: 100%; padding: 12px; border-radius: 10px; margin-top: 15px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';">
+        <textarea id="addDescription" placeholder="وصف الصورة..." style="width: 100%; padding: 12px; border-radius: 10px; margin-top: 15px; min-height: 100px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';"></textarea>
+      `;
+      break;
+      
+    case 'video':
+      fieldsHTML = `
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()" id="uploadArea">
+          <div style="font-size: 4rem;">🎥</div>
+          <h4>انقري لرفع فيديو من تليفونك</h4>
+          <p>أو اسحبي وأفلتي الفيديو هنا</p>
+          <p style="font-size: 0.8rem; opacity: 0.8;">يدعم: MP4, MOV, AVI</p>
+        </div>
+        <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="handleFileSelect(event)">
+        <div id="previewContainer" style="margin-top: 20px;"></div>
+        <input type="text" id="addTitle" placeholder="عنوان الفيديو (اختياري)" style="width: 100%; padding: 12px; border-radius: 10px; margin-top: 15px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';">
+        <textarea id="addDescription" placeholder="وصف الفيديو..." style="width: 100%; padding: 12px; border-radius: 10px; margin-top: 15px; min-height: 100px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';"></textarea>
+      `;
+      break;
+      
+    case 'event':
+      fieldsHTML = `
+        <input type="text" id="addTitle" placeholder="عنوان الحدث *" required style="width: 100%; padding: 12px; border-radius: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';">
+        <input type="text" id="eventDate" placeholder="تاريخ الحدث (مثال: 14 يوليو 2025)" style="width: 100%; padding: 12px; border-radius: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';">
+        <textarea id="addDescription" placeholder="تفاصيل الحدث..." style="width: 100%; padding: 12px; border-radius: 10px; min-height: 120px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';"></textarea>
+        <div style="margin-top: 15px; text-align: right;">
+          <label style="display: flex; align-items: center; gap: 10px;">
+            <input type="checkbox" id="importantEvent">
+            حدث مهم ⭐
+          </label>
+        </div>
+      `;
+      break;
+      
+    case 'message':
+      fieldsHTML = `
+        <textarea id="addText" placeholder="اكتبي كلمة الحب هنا... *" required style="width: 100%; padding: 12px; border-radius: 10px; min-height: 150px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';"></textarea>
+        <div style="margin-top: 15px;">
+          <input type="text" id="messageAuthor" placeholder="اسم الكاتب (اختياري)" value="${currentUser}" style="width: 100%; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';">
+        </div>
+      `;
+      break;
+      
+    case 'special':
+      fieldsHTML = `
+        <input type="text" id="addTitle" placeholder="عنوان الرسالة *" required style="width: 100%; padding: 12px; border-radius: 10px; margin-bottom: 15px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';">
+        <textarea id="addText" placeholder="محتوى الرسالة الخاصة... *" required style="width: 100%; padding: 12px; border-radius: 10px; min-height: 150px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';"></textarea>
+        <div style="margin-top: 15px;">
+          <input type="text" id="messageIcon" placeholder="أيقونة الرسالة (مثال: 💌, ❤️, 🌟)" value="💌" style="width: 100%; padding: 12px; border-radius: 10px; background: rgba(255,255,255,0.9); border: 2px solid rgba(255,255,255,0.3); font-family: 'Cairo';">
+        </div>
+      `;
+      break;
+  }
+  
+  formFields.innerHTML = fieldsHTML;
+}
+
+function handleFileSelect(event) {
+  const files = Array.from(event.target.files);
+  selectedFiles = [...selectedFiles, ...files];
+  
+  displayFilePreviews();
+}
+
+function displayFilePreviews() {
+  const container = document.getElementById('previewContainer');
+  container.innerHTML = '';
+  
+  if (selectedFiles.length === 0) {
+    return;
+  }
+  
+  const type = document.getElementById('addType').value;
+  const isImage = type === 'photo';
+  
+  container.innerHTML = `<h4>المعاينة (${selectedFiles.length} ملف)</h4>`;
+  
+  selectedFiles.forEach((file, index) => {
+    const previewDiv = document.createElement('div');
+    previewDiv.style.display = 'inline-block';
+    previewDiv.style.margin = '10px';
+    previewDiv.style.position = 'relative';
+    
+    if (isImage && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        img.style.width = '100px';
+        img.style.height = '100px';
+        img.style.objectFit = 'cover';
+        img.style.borderRadius = '10px';
+        img.style.border = '2px solid white';
+        
+        const removeBtn = document.createElement('button');
+        removeBtn.innerHTML = '×';
+        removeBtn.style.position = 'absolute';
+        removeBtn.style.top = '-5px';
+        removeBtn.style.left = '-5px';
+        removeBtn.style.background = 'var(--danger)';
+        removeBtn.style.color = 'white';
+        removeBtn.style.border = 'none';
+        removeBtn.style.borderRadius = '50%';
+        removeBtn.style.width = '25px';
+        removeBtn.style.height = '25px';
+        removeBtn.style.cursor = 'pointer';
+        removeBtn.onclick = () => {
+          selectedFiles.splice(index, 1);
+          displayFilePreviews();
+        };
+        
+        previewDiv.appendChild(img);
+        previewDiv.appendChild(removeBtn);
+      };
+      reader.readAsDataURL(file);
+    } else {
+      previewDiv.innerHTML = `
+        <div style="width:100px; height:100px; background:rgba(255,255,255,0.2); border-radius:10px; display:flex; align-items:center; justify-content:center; border:2px dashed white;">
+          <i class="fas fa-file" style="font-size:2rem;"></i>
+        </div>
+        <small style="display:block; margin-top:5px;">${file.name}</small>
+      `;
+    }
+    
+    container.appendChild(previewDiv);
+  });
+}
+
+function addMemory() {
+  const type = document.getElementById('addType').value;
+  
+  switch(type) {
+    case 'photo':
+      addPhotos();
+      break;
+    case 'video':
+      addVideo();
+      break;
+    case 'event':
+      addEvent();
+      break;
+    case 'message':
+      addMessage();
+      break;
+    case 'special':
+      addSpecialMessage();
+      break;
+  }
+}
+
+function addPhotos() {
+  if (selectedFiles.length === 0) {
+    showNotification('الرجاء اختيار صورة على الأقل!', 'error');
+    return;
+  }
+  
+  const title = document.getElementById('addTitle').value.trim();
+  const description = document.getElementById('addDescription').value.trim();
+  
+  selectedFiles.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      memories.photos.push({
+        id: Date.now() + Math.random(),
+        data: e.target.result,
+        filename: file.name,
+        title: title || undefined,
+        description: description || 'صورة من ذكرياتنا',
+        date: getCurrentDate()
+      });
+      
+      // إذا كانت هذه هي الصورة الأخيرة، احفظ وعرض
+      if (selectedFiles.indexOf(file) === selectedFiles.length - 1) {
+        saveMemories();
+        displayPhotos();
+        closeAddWindow();
+        showNotification(`تمت إضافة ${selectedFiles.length} صورة بنجاح!`, 'success');
+        
+        // تأثير قلوب
+        for(let i = 0; i < 15; i++) {
+          setTimeout(createHeart, i * 100);
+        }
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function addVideo() {
+  if (selectedFiles.length === 0) {
+    showNotification('الرجاء اختيار فيديو!', 'error');
+    return;
+  }
+  
+  const file = selectedFiles[0];
+  const title = document.getElementById('addTitle').value.trim();
+  const description = document.getElementById('addDescription').value.trim();
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    memories.videos.push({
+      id: Date.now(),
+      data: e.target.result,
+      filename: file.name,
+      title: title || undefined,
+      description: description || 'فيديو من ذكرياتنا',
+      date: getCurrentDate()
+    });
+    
+    saveMemories();
+    displayVideos();
+    closeAddWindow();
+    showNotification('تمت إضافة الفيديو بنجاح!', 'success');
+  };
+  reader.readAsDataURL(file);
+}
+
+function addEvent() {
+  const title = document.getElementById('addTitle').value.trim();
+  const date = document.getElementById('eventDate').value.trim();
+  const description = document.getElementById('addDescription').value.trim();
+  const important = document.getElementById('importantEvent').checked;
+  
+  if (!title) {
+    showNotification('الرجاء إدخال عنوان الحدث!', 'error');
+    return;
+  }
+  
+  memories.events.push({
+    id: Date.now(),
+    title,
+    date: date || getCurrentDate(),
+    description: description || 'تفاصيل الحدث',
+    important: important || false
+  });
+  
+  saveMemories();
+  displayEvents();
+  closeAddWindow();
+  showNotification('تمت إضافة الحدث بنجاح!', 'success');
+}
+
+function addMessage() {
+  const text = document.getElementById('addText').value.trim();
+  const author = document.getElementById('messageAuthor')?.value.trim() || currentUser;
+  
+  if (!text) {
+    showNotification('الرجاء كتابة كلمة الحب!', 'error');
+    return;
+  }
+  
+  memories.messages.push({
+    id: Date.now(),
+    text,
+    author,
+    date: getCurrentDate()
+  });
+  
+  saveMemories();
+  displayMessages();
+  closeAddWindow();
+  showNotification('تمت إضافة كلمة الحب بنجاح!', 'success');
+}
+
+function addSpecialMessage() {
+  const title = document.getElementById('addTitle')?.value.trim();
+  const content = document.getElementById('addText')?.value.trim();
+  const icon = document.getElementById('messageIcon')?.value.trim() || '💌';
+  
+  if (!title || !content) {
+    // إذا فتحت من الزر مباشرة بدون نافذة
+    const title = prompt('عنوان الرسالة:') || 'رسالة خاصة';
+    const content = prompt('محتوى الرسالة:') || 'أحبك يا أجمل إنسانة في حياتي! ❤️';
+    const icon = prompt('أيقونة الرسالة (مثال: 💌, ❤️, 🌟):') || '💌';
+    
+    if (!content) return;
+    
+    memories.specialMessages.push({
+      id: Date.now(),
+      title,
+      content,
+      icon
+    });
+  } else {
+    memories.specialMessages.push({
+      id: Date.now(),
+      title,
+      content,
+      icon
+    });
+  }
+  
+  saveMemories();
+  displaySpecialMessages();
+  closeAddWindow();
+  showNotification('تمت إضافة الرسالة الخاصة بنجاح!', 'success');
+}
+
+function addQuickMessage() {
+  const messages = [
+    "بحبك أكتر ما تكون النجوم لامعة في السماء ✨",
+    "إنتي أجمل هدية ربنا رزقني بيها في حياتي 🎁",
+    "كل ما أشوفك، بتبقى الدنيا أحلى وأجمل 🌸",
+    "مش عارف أعيش يوم من غير ما أسمع صوتك أو أشوفك 😊",
+    "حبي ليكي عمره ما هيتغير، ده هيفضل زي ما هو للأبد 💝"
+  ];
+  
+  const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+  
+  memories.messages.push({
+    id: Date.now(),
+    text: randomMessage,
+    author: currentUser,
+    date: getCurrentDate()
+  });
+  
+  saveMemories();
+  displayMessages();
+  showNotification('تمت إضافة كلمة الحب بنجاح!', 'success');
+}
+
+function closeAddWindow() {
+  document.getElementById('addWindow').classList.add('hidden');
+  selectedFiles = [];
+  mediaPreviews = [];
+}
+
+// ========== حذف الذكريات ==========
+function deleteMemory(type, index) {
+  if (confirm('هل تريدين حقاً حذف هذه الذكرى؟ ❤️')) {
+    memories[type].splice(index, 1);
+    saveMemories();
+    
+    // تحديث العرض حسب النوع
+    switch(type) {
+      case 'photos': displayPhotos(); break;
+      case 'videos': displayVideos(); break;
+      case 'events': displayEvents(); break;
+      case 'messages': displayMessages(); break;
+      case 'specialMessages': displaySpecialMessages(); break;
+      case 'music': displayPlaylist(); break;
+    }
+    
+    showNotification('تم الحذف بنجاح!', 'success');
+  }
+}
+
+function editSpecialMessage(index) {
+  const message = memories.specialMessages[index];
+  
+  const newTitle = prompt('عنوان الرسالة:', message.title);
+  if (newTitle === null) return;
+  
+  const newContent = prompt('محتوى الرسالة:', message.content);
+  if (newContent === null) return;
+  
+  const newIcon = prompt('أيقونة الرسالة:', message.icon);
+  
+  memories.specialMessages[index] = {
+    ...message,
+    title: newTitle || message.title,
+    content: newContent || message.content,
+    icon: newIcon || message.icon
+  };
+  
+  saveMemories();
+  displaySpecialMessages();
+  showNotification('تم تعديل الرسالة بنجاح!', 'success');
+}
+
+// ========== عرض الوسائط ==========
+function viewMedia(src, caption, type) {
+  const viewer = document.getElementById('mediaViewer');
+  const viewerImage = document.getElementById('viewerImage');
+  const viewerVideo = document.getElementById('viewerVideo');
+  const viewerCaption = document.getElementById('viewerCaption');
+  
+  viewer.classList.remove('hidden');
+  
+  if (type === 'image') {
+    viewerImage.classList.remove('hidden');
+    viewerVideo.classList.add('hidden');
+    viewerImage.src = src;
+  } else if (type === 'video') {
+    viewerVideo.classList.remove('hidden');
+    viewerImage.classList.add('hidden');
+    viewerVideo.src = src;
+    viewerVideo.controls = true;
+    viewerVideo.play();
+  }
+  
+  viewerCaption.textContent = caption || '';
+}
+
+function closeMediaViewer() {
+  const viewer = document.getElementById('mediaViewer');
+  const viewerVideo = document.getElementById('viewerVideo');
+  
+  viewer.classList.add('hidden');
+  viewerVideo.pause();
+}
+
+function downloadMedia(src, filename) {
+  const link = document.createElement('a');
+  link.href = src;
+  link.download = filename || 'ذكرى';
+  link.click();
+}
+
+// ========== عرض الأحداث ==========
+function showEventDetails(event) {
+  showSpecialMessage(`
+    <h3>${event.title || 'حدث'}</h3>
+    <p><strong>📅 التاريخ:</strong> ${event.date || 'غير محدد'}</p>
+    <p><strong>📝 التفاصيل:</strong> ${event.description || 'لا توجد تفاصيل'}</p>
+    ${event.important ? '<p><strong>⭐ هذا حدث مهم في قصة حبنا!</strong></p>' : ''}
+  `);
+}
+
+// ========== العداد ==========
+function startCounter() {
+  const start = new Date(ourDate);
+  
+  function updateCounter() {
+    const now = new Date();
+    let diff = now - start;
+    
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff %= (1000 * 60 * 60 * 24);
+    
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    diff %= (1000 * 60 * 60);
+    
+    const mins = Math.floor(diff / (1000 * 60));
+    diff %= (1000 * 60);
+    
+    const secs = Math.floor(diff / 1000);
+    
+    document.getElementById('counter').innerHTML = `
+      ⏳ معدي 
+      <span class="counter-item">${days} يوم</span>
+      <span class="counter-item">${hours} ساعة</span>
+      <span class="counter-item">${mins} دقيقة</span>
+      <span class="counter-item">${secs} ثانية</span>
+      على أجمل حب في حياتي 💖
+    `;
+  }
+  
+  updateCounter();
+  setInterval(updateCounter, 1000);
+}
+
+// ========== المفاجآت ==========
+function bigSurprise() {
+  const messages = [
+    `يمكن اليوم عادي عند العالم…\nبس بالنسبة لي هو اليوم اللي ربنا فيه اختار قلبي ليكي ❤️\nأنا بحبك ومش ناوي أمشي أبداً.`,
+    `في يوم من الأيام، قابلت ملاك غير حياتي…\nوكان اسمك نيفين 💫\nمن ساعتها وأنا عايش في حلم حلو معاكي.`,
+    `بحبك أكتر ما تكون الشمس مشرقة 🌞\nوأكتر ما تكون النجوم لامعة ✨\nوأكتر ما تكون الزهور متفتحة 🌸\nبس أكيد مش هعرف أوصف قد إيه بحبك!`,
+    `كل ما أفكر فيك، بتبتسم من غير ما أحس 😊\nكل ما أسمع صوتك، قلبي بيطير فرح 🕊️\nإنتي ببساطة سحرتي وعيشاني أجمل أيام حياتي 💝`
+  ];
+  
+  const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+  document.getElementById('surpriseMsg').innerHTML = `
+    <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; text-align: center;">
+      <i class="fas fa-heart" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+      <p style="white-space: pre-line; font-size: 1.3rem; line-height: 1.8;">${randomMessage}</p>
+    </div>
+  `;
+  
+  // تأثير قلوب
+  for(let i = 0; i < 25; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+function playLoveSong() {
+  if (memories.music.length > 0) {
+    playSong(0);
+    showNotification('جاري تشغيل أغنية حبنا المفضلة! 🎵', 'success');
+  } else {
+    showNotification('مافيش أغاني في القائمة، اضيفي أغنية أولاً!', 'error');
+  }
+}
+
+function showRandomMessage() {
+  if (memories.specialMessages.length === 0) {
+    showNotification('مافيش رسائل خاصة، اضيفي رسائل أولاً!', 'error');
+    return;
+  }
+  
+  const randomIndex = Math.floor(Math.random() * memories.specialMessages.length);
+  const message = memories.specialMessages[randomIndex];
+  
+  showSpecialMessage(`
+    <div style="text-align: center;">
+      <div style="font-size: 4rem;">${message.icon || '💌'}</div>
+      <h2>${message.title || 'رسالة خاصة'}</h2>
+      <p style="font-size: 1.3rem; line-height: 1.8; margin: 20px 0;">${message.content}</p>
+    </div>
+  `);
+}
+
+// ========== مساعدات ==========
+function getCurrentDate() {
+  const now = new Date();
+  return now.toLocaleDateString('ar-EG', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+}
+
+function getDefaultImage() {
+  return 'https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80';
+}
+
+function showNotification(message, type = 'info') {
+  const notification = document.createElement('div');
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: ${type === 'success' ? 'var(--success)' : type === 'error' ? 'var(--danger)' : 'var(--primary)'};
+    color: white;
+    border-radius: 10px;
+    z-index: 3000;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    animation: fadeInUp 0.3s ease;
+    max-width: 350px;
+  `;
+  
+  notification.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+      <div>${message}</div>
+    </div>
+  `;
+  
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'fadeOut 0.3s ease forwards';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+function showSpecialMessage(content) {
+  const messageBox = document.createElement('div');
+  messageBox.className = 'special-message';
+  messageBox.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease;
+    padding: 20px;
+  `;
+  
+  messageBox.innerHTML = `
+    <div class="message-box" style="background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 40px; border-radius: 25px; max-width: 600px; width: 90%; animation: scaleIn 0.3s ease; box-shadow: 0 20px 50px rgba(0,0,0,0.4);">
+      <div style="text-align: left;">
+        <button onclick="this.parentElement.parentElement.parentElement.remove()" style="background: transparent; border: none; color: white; font-size: 1.5rem; cursor: pointer; float: left;">×</button>
+      </div>
+      <div style="margin-top: 20px;">
+        ${content}
+      </div>
+      <div style="margin-top: 30px;">
+        <button onclick="this.parentElement.parentElement.parentElement.remove()"><i class="fas fa-times"></i> أغلق</button>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(messageBox);
+}
+
+function backupMemories() {
+  const backup = {
+    photosCount: memories.photos.length,
+    videosCount: memories.videos.length,
+    eventsCount: memories.events.length,
+    messagesCount: memories.messages.length,
+    specialMessagesCount: memories.specialMessages.length,
+    musicCount: memories.music.length,
+    lastBackup: new Date().toLocaleString('ar-EG'),
+    data: JSON.stringify(memories)
+  };
+  
+  localStorage.setItem('love_backup_' + new Date().getTime(), JSON.stringify(backup));
+  
+  showNotification(`
+    ✅ تم النسخ الاحتياطي بنجاح!
+    📸 الصور: ${memories.photos.length}
+    🎥 الفيديوهات: ${memories.videos.length}
+    💌 الرسائل: ${memories.specialMessages.length}
+  `, 'success');
+}
+
+// ========== التأثيرات المرئية ==========
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = ['💖', '💝', '💘', '💕', '💞', '💓', '💗'][Math.floor(Math.random() * 7)];
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.bottom = '-30px';
+  heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+  heart.style.opacity = 0.7 + Math.random() * 0.3;
+  heart.style.animationDuration = (4 + Math.random() * 5) + 's';
+  
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}
+
+function createFloatingHearts() {
+  const container = document.getElementById('floatingHearts');
+  if (!container) return;
+  
+  for (let i = 0; i < 15; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = Math.random() * 100 + 'vh';
+    heart.style.fontSize = (15 + Math.random() * 15) + 'px';
+    heart.style.animationDelay = Math.random() * 20 + 's';
+    container.appendChild(heart);
+  }
+}
+
+function startHeartsRain() {
+  setInterval(() => {
+    if (Math.random() > 0.3) return;
+    createHeart();
+  }, 800);
+}
+
+// ========== تحسينات تجربة المستخدم ==========
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closeAddWindow();
+    closeMediaViewer();
+    document.querySelectorAll('.special-message').forEach(el => el.remove());
+  }
+});
+
+// إضافة تأثيرات CSS الإضافية
+const extraStyles = document.createElement('style');
+extraStyles.innerHTML = `
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+`;
+document.head.appendChild(extraStyles);
+
+// إضافة دعم السحب والإفلات
+document.addEventListener('DOMContentLoaded', function() {
+  const uploadArea = document.getElementById('uploadArea');
+  
+  if (uploadArea) {
+    uploadArea.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      this.style.borderColor = 'var(--accent)';
+      this.style.background = 'rgba(255, 255, 255, 0.15)';
+    });
+    
+    uploadArea.addEventListener('dragleave', function(e) {
+      e.preventDefault();
+      this.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+      this.style.background = 'transparent';
+    });
+    
+    uploadArea.addEventListener('drop', function(e) {
+      e.preventDefault();
+      this.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+      this.style.background = 'transparent';
+      
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        const fileInput = document.getElementById('fileInput');
+        
+        // إنشاء DataTransfer جديد وإضافة الملفات إليه
+        const dataTransfer = new DataTransfer();
+        for (let file of files) {
+          dataTransfer.items.add(file);
+        }
+        fileInput.files = dataTransfer.files;
+        
+        // تشغيل event تغيير الملف
+        const event = new Event('change', { bubbles: true });
+        fileInput.dispatchEvent(event);
+      }
+    });
+  }
+  
+  // إدخال التاريخ بالضغط على Enter
+  document.getElementById('dateBox')?.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      unlock();
+    }
+  });
+});
+// دالة لرفع أغنية مباشرة
+function uploadSong() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'audio/*';
+  
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    // تحويل الملف إلى رابط قابل للاستخدام
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      const newSong = {
+        id: Date.now(),
+        title: file.name.replace('.mp3', '').replace('.wav', ''),
+        url: event.target.result,
+        artist: currentUser,
+        favorite: true,
+        local: true
+      };
+      
+      memories.music.push(newSong);
+      saveMemories();
+      displayPlaylist();
+      
+      showNotification(`تمت إضافة "${newSong.title}" بنجاح! 🎵`, 'success');
+    };
+    
+    reader.readAsDataURL(file);
+  };
+  
+  input.click();
+}
+
+// أضيفي زر رفع الأغاني في مشغل الموسيقى
+function addUploadButtonToPlayer() {
+  const player = document.getElementById('musicPlayer');
+  if (!player) return;
+  
+  const uploadBtn = document.createElement('button');
+  uploadBtn.className = 'btn-small';
+  uploadBtn.innerHTML = '<i class="fas fa-upload"></i> رفع أغنية';
+  uploadBtn.onclick = uploadSong;
+  uploadBtn.style.marginTop = '10px';
+  
+  const controls = player.querySelector('.music-controls');
+  if (controls) {
+    controls.parentNode.insertBefore(uploadBtn, controls.nextSibling);
+  }
+}
+// ========== متغيرات الموسيقى ==========
+let musicUploadFile = null;
+let musicUploadProgress = 0;
+
+// ========== رفع الأغاني من التليفون ==========
+function openMusicUpload() {
+  document.getElementById('musicUploadWindow').classList.remove('hidden');
+  document.getElementById('musicUploadInfo').classList.add('hidden');
+  document.getElementById('musicUploadProgress').style.width = '0%';
+  document.getElementById('musicTitle').value = '';
+  document.getElementById('musicArtist').value = '';
+  document.getElementById('musicDescription').value = '';
+  musicUploadFile = null;
+}
+
+function closeMusicUpload() {
+  document.getElementById('musicUploadWindow').classList.add('hidden');
+  musicUploadFile = null;
+}
+
+function handleMusicUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  // التحقق من نوع الملف
+  const validTypes = ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/ogg', 'audio/m4a', 'audio/x-m4a'];
+  if (!validTypes.includes(file.type)) {
+    showNotification('نوع الملف غير مدعوم! يرجى رفع ملف صوتي (MP3, WAV, etc.)', 'error');
+    return;
+  }
+  
+  // التحقق من الحجم (50MB كحد أقصى)
+  if (file.size > 50 * 1024 * 1024) {
+    showNotification('حجم الملف كبير جداً! الحد الأقصى 50 ميجابايت', 'error');
+    return;
+  }
+  
+  musicUploadFile = file;
+  
+  // عرض معلومات الملف
+  document.getElementById('musicUploadInfo').classList.remove('hidden');
+  document.getElementById('musicFileName').textContent = file.name;
+  document.getElementById('musicFileSize').textContent = formatFileSize(file.size);
+  document.getElementById('musicTitle').value = file.name.replace(/\.[^/.]+$/, ""); // إزالة الامتداد
+  
+  // محاكاة التقدم
+  simulateUploadProgress();
+}
+
+function simulateUploadProgress() {
+  let progress = 0;
+  const progressBar = document.getElementById('musicUploadProgress');
+  const interval = setInterval(() => {
+    progress += Math.random() * 10;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      showNotification('تم تحميل الملف بنجاح!', 'success');
+    }
+    progressBar.style.width = progress + '%';
+  }, 100);
+}
+
+function uploadMusicFile() {
+  if (!musicUploadFile) {
+    showNotification('الرجاء اختيار ملف أغنية أولاً!', 'error');
+    return;
+  }
+  
+  const title = document.getElementById('musicTitle').value.trim();
+  const artist = document.getElementById('musicArtist').value.trim() || currentUser;
+  const description = document.getElementById('musicDescription').value.trim();
+  
+  if (!title) {
+    showNotification('الرجاء إدخال عنوان الأغنية!', 'error');
+    return;
+  }
+  
+  // تحويل الملف إلى قاعدة 64
+  const reader = new FileReader();
+  reader.onload = function(event) {
+    const newSong = {
+      id: Date.now(),
+      title: title,
+      artist: artist,
+      url: event.target.result,
+      description: description || 'أغنية من ذكرياتنا',
+      date: getCurrentDate(),
+      local: true,
+      favorite: true
+    };
+    
+    // إضافة الأغنية للذاكرة
+    memories.music.push(newSong);
+    saveMemories();
+    displayPlaylist();
+    
+    // إغلاق النافذة
+    closeMusicUpload();
+    
+    // عرض رسالة نجاح
+    showNotification(`تمت إضافة "${title}" بنجاح! 🎵`, 'success');
+    
+    // تشغيل الأغنية الجديدة إذا كانت الأولى
+    if (memories.music.length === 1) {
+      playSong(0);
+    }
+    
+    // تأثيرات
+    for(let i = 0; i < 10; i++) {
+      setTimeout(() => createHeart('🎵'), i * 100);
+    }
+  };
+  
+  reader.readAsDataURL(musicUploadFile);
+}
+
+function formatFileSize(bytes) {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+// ========== النسخ الاحتياطي المحسّن ==========
+function backupMemories() {
+  // إنشاء بيانات النسخ الاحتياطي
+  const backupData = {
+    version: '2.0',
+    created: new Date().toISOString(),
+    createdReadable: new Date().toLocaleString('ar-EG'),
+    totalMemories: calculateTotalMemories(),
+    data: memories
+  };
+  
+  // تحويل إلى JSON
+  const jsonData = JSON.stringify(backupData, null, 2);
+  
+  // إنشاء ملف للتحميل
+  const blob = new Blob([jsonData], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  
+  // إنشاء رابط تحميل
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `حبنا_نسخة_احتياطية_${getCurrentDate()}.json`;
+  a.click();
+  
+  // تنظيف
+  URL.revokeObjectURL(url);
+  
+  // عرض تفاصيل النسخ
+  showBackupDetails(backupData);
+  
+  // حفظ في localStorage أيضًا
+  localStorage.setItem('last_backup', jsonData);
+  
+  // تأثيرات
+  showNotification('✅ تم إنشاء نسخة احتياطية بنجاح!', 'success');
+}
+
+function restoreMemories() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json';
+  
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      try {
+        const backupData = JSON.parse(event.target.result);
+        
+        // التحقق من صحة البيانات
+        if (!backupData.data || !backupData.version) {
+          throw new Error('ملف غير صالح');
+        }
+        
+        if (confirm(`هل تريدين استعادة النسخة الاحتياطية من ${backupData.createdReadable || 'تاريخ غير معروف'}؟\n\nهذا سيحذف كل الذكريات الحالية!`)) {
+          memories = backupData.data;
+          saveMemories();
+          displayAllMemories();
+          
+          showNotification(`تم استعادة ${calculateTotalMemories()} ذكرى بنجاح! 💖`, 'success');
+          
+          // إعادة تشغيل الموسيقى إذا كانت تعمل
+          if (isMusicPlaying && memories.music.length > 0) {
+            playSong(currentSongIndex >= 0 ? currentSongIndex : 0);
+          }
+        }
+      } catch (error) {
+        showNotification('خطأ في قراءة ملف النسخ الاحتياطي!', 'error');
+        console.error('Restore error:', error);
+      }
+    };
+    
+    reader.readAsText(file);
+  };
+  
+  input.click();
+}
+
+function calculateTotalMemories() {
+  return {
+    photos: memories.photos.length,
+    videos: memories.videos.length,
+    events: memories.events.length,
+    messages: memories.messages.length,
+    specialMessages: memories.specialMessages.length,
+    music: memories.music.length,
+    total: memories.photos.length + memories.videos.length + 
+           memories.events.length + memories.messages.length + 
+           memories.specialMessages.length + memories.music.length
+  };
+}
+
+function showBackupInfo() {
+  const totals = calculateTotalMemories();
+  
+  const info = `
+    <div style="text-align: center;">
+      <h2><i class="fas fa-archive"></i> إحصائيات الذكريات</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 25px 0;">
+        <div style="background: rgba(76, 217, 100, 0.2); padding: 15px; border-radius: 10px;">
+          <div style="font-size: 2rem;">${totals.photos}</div>
+          <div>📸 صور</div>
+        </div>
+        <div style="background: rgba(90, 200, 250, 0.2); padding: 15px; border-radius: 10px;">
+          <div style="font-size: 2rem;">${totals.videos}</div>
+          <div>🎥 فيديوهات</div>
+        </div>
+        <div style="background: rgba(255, 204, 0, 0.2); padding: 15px; border-radius: 10px;">
+          <div style="font-size: 2rem;">${totals.messages}</div>
+          <div>💝 كلمات حب</div>
+        </div>
+      </div>
+      <p>إجمالي الذكريات: <strong>${totals.total}</strong> ذكرى</p>
+      <p>آخر تحديث: ${new Date().toLocaleString('ar-EG')}</p>
+    </div>
+  `;
+  
+  showSpecialMessage(info);
+}
+
+function showBackupDetails(backupData) {
+  const totals = calculateTotalMemories();
+  
+  const details = `
+    <div style="text-align: center;">
+      <h2><i class="fas fa-check-circle" style="color: #4cd964;"></i> تم النسخ الاحتياطي بنجاح!</h2>
+      <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; margin: 20px 0;">
+        <p><strong>📅 تاريخ النسخ:</strong> ${backupData.createdReadable}</p>
+        <p><strong>📊 إحصائيات النسخ:</strong></p>
+        <div style="text-align: right; margin: 15px 0;">
+          <p>📸 الصور: ${totals.photos}</p>
+          <p>🎥 الفيديوهات: ${totals.videos}</p>
+          <p>🕰️ الأحداث: ${totals.events}</p>
+          <p>💝 كلمات الحب: ${totals.messages}</p>
+          <p>💌 الرسائل الخاصة: ${totals.specialMessages}</p>
+          <p>🎵 الأغاني: ${totals.music}</p>
+          <p style="margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px;">
+            <strong>المجموع: ${totals.total} ذكرى</strong>
+          </p>
+        </div>
+      </div>
+      <p style="opacity: 0.8; font-size: 0.9rem;">
+        تم حفظ الملف في جهازك باسم: <br>
+        <code>حبنا_نسخة_احتياطية_${getCurrentDate()}.json</code>
+      </p>
+    </div>
+  `;
+  
+  showSpecialMessage(details);
+}
+
+// ========== كلمات حب إضافية ==========
+function addLoveWordsSection() {
+  const messagesDiv = document.getElementById('loveMessages');
+  if (!messagesDiv) return;
+  
+  // إضافة قسم الكلمات السريعة
+  const quickWordsSection = document.createElement('div');
+  quickWordsSection.className = 'quick-love-words';
+  quickWordsSection.id = 'quickLoveWords';
+  
+  // كلمات حب سريعة
+  const quickWords = [
+    "بحبك أكتر ما تكون النجوم لامعة ✨",
+    "إنتي نور حياتي وسبب سعادتي 🌟",
+    "كل يوم معاكي هو أجمل هدية 🎁",
+    "مش قادر أعيش من غيرك يا حبيبي 💝",
+    "حبي ليكي أكبر من الكون وأوسع من البحر 🌊",
+    "إنتي الحب اللي نفسي دايماً فيه 💕",
+    "ربنا يحفظك لي يا أجمل إنسانة 🙏",
+    "بحلم بيكي كل ليلة وكل يوم 🌙",
+    "إنتي السعادة اللي عمرها ما كنت أحلم بيها 🥰",
+    "قلبي مش عارف يعيش من غيرك 💔",
+    "كل ما أشوفك بزيد حبي ليكي ❤️",
+    "إنتي معنى الحب الحقيقي 💘",
+    "عمرك ما هتخربي عليا يا حبيبتي 💖",
+    "بحبك من كل قلبي وروحي 🫀",
+    "إنتي نصي الثاني والاكتفا التام 😍",
+    "مش عارف أتخيل حياتي من غيرك 🤗",
+    "كل يوم بحبك أكتر من اللي فات 🌹",
+    "إنتي أجمل حاجة في حياتي 🦋",
+    "ربنا يخليك لي يا حبيبتي 🕊️",
+    "بحبك والله بحبك 💞"
+  ];
+  
+  // إضافة أول 6 كلمات
+  quickWords.slice(0, 6).forEach(word => {
+    const btn = document.createElement('button');
+    btn.className = 'love-word-btn';
+    btn.textContent = word;
+    btn.onclick = function() {
+      addQuickLoveWord(word);
+    };
+    quickWordsSection.appendChild(btn);
+  });
+  
+  // إضافة زر للمزيد
+  const moreBtn = document.createElement('button');
+  moreBtn.className = 'love-word-btn';
+  moreBtn.innerHTML = '<i class="fas fa-plus"></i> المزيد من الكلمات';
+  moreBtn.onclick = showMoreLoveWords;
+  quickWordsSection.appendChild(moreBtn);
+  
+  // إضافته قبل قائمة الرسائل
+  messagesDiv.parentNode.insertBefore(quickWordsSection, messagesDiv);
+}
+
+function addQuickLoveWord(text) {
+  const newMessage = {
+    id: Date.now(),
+    text: text,
+    author: currentUser,
+    date: getCurrentDate(),
+    quick: true
+  };
+  
+  memories.messages.push(newMessage);
+  saveMemories();
+  displayMessages();
+  
+  // تأثيرات
+  createHeart('💝');
+  showNotification('تمت إضافة كلمة الحب بنجاح! 💖', 'success');
+}
+
+function showMoreLoveWords() {
+  const moreWords = [
+    "قلبي اتحرق في حبك واتشعل في عشقك 🔥",
+    "إنتي الحب اللي طالما حلمت بيه 🌈",
+    "كل خطوة في حياتي بتكون معاكي 👣",
+    "بحبك من الأرض للسماء 🌍➡️🌌",
+    "إنتي الأمان اللي قلبي طالما بحث عنه 🏡",
+    "حبي ليكي مش هيتغير أبداً مهما حصل 💫",
+    "إنتي أجمل قصة حب في تاريخ حياتي 📖",
+    "كل ثانية بعيشها معاكي بتكون أحلى من اللي فاتها ⏳",
+    "بحبك لدرجة إني مش عارف أوصف 🙊",
+    "إنتي كنز حياتي واللي ما تسعدهوش 🪙",
+    "عيونك دول نجوم بتسطع في حياتي 👁️✨",
+    "إنتي اللي خلتني أعرف إزاي الإنسان ممكن يكون سعيد 😊",
+    "بحبك أكتر من روحي وأكتر من حياتي 🫂",
+    "إنتي معجزة ربنا في حياتي 🕊️",
+    "كل ما أتذكرك بتبقى الدنيا وردية 🌸",
+    "حبي ليكي عمره ما هيقل، ده هيزيد كل يوم 📈",
+    "إنتي الشمس اللي بتشرق في قلبي ☀️",
+    "بحبك لدرجة إني بخاف أفتقدك حتى لو معاكي 😢",
+    "إنتي اللي خلتني أحب الحياة من جديد 🌱",
+    "ربنا يحفظك لي يا أغلى إنسان في الوجود 🙌"
+  ];
+  
+  const wordsGrid = document.getElementById('quickLoveWords');
+  wordsGrid.innerHTML = '';
+  
+  // إضافة جميع الكلمات
+  moreWords.forEach(word => {
+    const btn = document.createElement('button');
+    btn.className = 'love-word-btn';
+    btn.textContent = word;
+    btn.onclick = function() {
+      addQuickLoveWord(word);
+    };
+    wordsGrid.appendChild(btn);
+  });
+  
+  // إضافة زر للرجوع
+  const backBtn = document.createElement('button');
+  backBtn.className = 'love-word-btn';
+  backBtn.innerHTML = '<i class="fas fa-arrow-right"></i> رجوع';
+  backBtn.onclick = function() {
+    addLoveWordsSection(); // إعادة إنشاء القسم الأولي
+  };
+  wordsGrid.appendChild(backBtn);
+}
+
+// ========== تعديل زر النسخ الاحتياطي في الهيدر ==========
+function updateBackupButton() {
+  const buttonGroup = document.querySelector('.button-group');
+  if (buttonGroup) {
+    // البحث عن زر النسخ الاحتياطي الحالي
+    const buttons = buttonGroup.querySelectorAll('button');
+    buttons.forEach(btn => {
+      if (btn.textContent.includes('نسخ احتياطي')) {
+        btn.innerHTML = '<i class="fas fa-save"></i> نسخ احتياطي متقدم';
+        btn.onclick = showBackupOptions;
+      }
+      
+      // إضافة زر رفع الموسيقى
+      if (!btn.textContent.includes('الموسيقى')) {
+        const musicBtn = document.createElement('button');
+        musicBtn.className = 'btn-music-upload';
+        musicBtn.innerHTML = '<i class="fas fa-music"></i> رفع أغنية';
+        musicBtn.onclick = openMusicUpload;
+        buttonGroup.appendChild(musicBtn);
+      }
+    });
+  }
+}
+
+function showBackupOptions() {
+  const options = `
+    <div style="text-align: center;">
+      <h2><i class="fas fa-save"></i> خيارات النسخ الاحتياطي</h2>
+      <div style="margin: 25px 0;">
+        <button onclick="backupMemories()" style="margin: 10px; width: 100%; max-width: 300px;">
+          <i class="fas fa-download"></i> إنشاء نسخة احتياطية
+        </button>
+        <br>
+        <button onclick="restoreMemories()" style="margin: 10px; width: 100%; max-width: 300px;">
+          <i class="fas fa-upload"></i> استعادة من نسخة
+        </button>
+        <br>
+        <button onclick="showBackupInfo()" style="margin: 10px; width: 100%; max-width: 300px;">
+          <i class="fas fa-info-circle"></i> عرض الإحصائيات
+        </button>
+        <br>
+        <button onclick="exportToText()" style="margin: 10px; width: 100%; max-width: 300px;">
+          <i class="fas fa-file-export"></i> تصدير كملف نصي
+        </button>
+      </div>
+    </div>
+  `;
+  
+  showSpecialMessage(options);
+}
+
+function exportToText() {
+  const totals = calculateTotalMemories();
+  let text = `♥️ قصة حبنا - ${getCurrentDate()} ♥️\n`;
+  text += '='.repeat(50) + '\n\n';
+  
+  text += '📊 إحصائيات الذكريات:\n';
+  text += `• الصور: ${totals.photos}\n`;
+  text += `• الفيديوهات: ${totals.videos}\n`;
+  text += `• الأحداث: ${totals.events}\n`;
+  text += `• كلمات الحب: ${totals.messages}\n`;
+  text += `• الرسائل الخاصة: ${totals.specialMessages}\n`;
+  text += `• الأغاني: ${totals.music}\n`;
+  text += `• الإجمالي: ${totals.total} ذكرى\n\n`;
+  
+  text += '💝 كلمات الحب الأخيرة:\n';
+  memories.messages.slice(-5).forEach(msg => {
+    text += `"${msg.text}" - ${msg.author}\n`;
+  });
+  
+  text += '\n' + '='.repeat(50) + '\n';
+  text += `صنع بكل الحب لـ ${herName} ❤️\n`;
+  text += `من ${currentUser} - ${new Date().getFullYear()}`;
+  
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `قصة_حبنا_${getCurrentDate()}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+  
+  showNotification('تم تصدير الذكريات كملف نصي! 📄', 'success');
+}
+
+// ========== قلب بآيقونة مختلفة ==========
+function createHeart(icon = '💖') {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = icon;
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.bottom = '-30px';
+  heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+  heart.style.opacity = 0.7 + Math.random() * 0.3;
+  heart.style.animationDuration = (4 + Math.random() * 5) + 's';
+  
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}
+
+// ========== تفعيل الميزات الجديدة ==========
+window.addEventListener('load', function() {
+  setTimeout(() => {
+    // إضافة قسم كلمات الحب السريعة
+    addLoveWordsSection();
+    
+    // تحديث أزرار النسخ الاحتياطي
+    updateBackupButton();
+    
+    // إظهار قسم النسخ الاحتياطي في الفوتر
+    document.getElementById('backupSection')?.classList.remove('hidden');
+    
+    // إضافة نصائح للرفع
+    showUploadTips();
+  }, 3000);
+});
+
+function showUploadTips() {
+  const tips = `
+    <div style="text-align: right;">
+      <h3><i class="fas fa-lightbulb"></i> نصائح لإضافة الذكريات:</h3>
+      <ul style="text-align: right; margin-right: 20px; margin-top: 15px;">
+        <li>🎵 يمكنك رفع أغانٍ مباشرة من تليفونك</li>
+        <li>📸 يمكنك رفع أكثر من صورة مرة واحدة</li>
+        <li>💾 احفظي نسخة احتياطية دائماً</li>
+        <li>💬 اضغطي على أي كلمة حب لإضافتها بسرعة</li>
+        <li>🎁 يمكنك استعادة الذكريات من ملف سابق</li>
+      </ul>
+    </div>
+  `;
+  
+  // إظهار النصائح بعد أول زيارة
+  if (!localStorage.getItem('tips_shown')) {
+    setTimeout(() => {
+      showSpecialMessage(tips);
+      localStorage.setItem('tips_shown', 'true');
+    }, 5000);
+  }
+}
+
+// ========== إضافة دعم السحب والإفلات للموسيقى ==========
+document.addEventListener('DOMContentLoaded', function() {
+  const uploadArea = document.getElementById('musicUploadArea');
+  
+  if (uploadArea) {
+    uploadArea.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      this.style.borderColor = '#ffcc00';
+      this.style.background = 'rgba(255, 255, 255, 0.2)';
+    });
+    
+    uploadArea.addEventListener('dragleave', function(e) {
+      e.preventDefault();
+      this.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+      this.style.background = 'rgba(255, 255, 255, 0.1)';
+    });
+    
+    uploadArea.addEventListener('drop', function(e) {
+      e.preventDefault();
+      this.style.borderColor = 'rgba(255, 255, 255, 0.5)';
+      this.style.background = 'rgba(255, 255, 255, 0.1)';
+      
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        // استخدام أول ملف صوتي فقط
+        for (let file of files) {
+          if (file.type.startsWith('audio/')) {
+            // محاكاة اختيار الملف
+            const input = document.getElementById('musicFileInput');
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            input.files = dataTransfer.files;
+            
+            // تشغيل حدث التغيير
+            const event = new Event('change', { bubbles: true });
+            input.dispatchEvent(event);
+            break;
+          }
+        }
+      }
+    });
+  }
+});
+
+// ========== إضافة كلمات حب عشوائية تلقائية ==========
+function addRandomLoveMessage() {
+  const messages = [
+    "صباحك حلو يا حبيبتي ☀️",
+    "مسائك وردي وعسلي 🌹",
+    "بحلم بيكي النهاردة كتير 💭",
+    "حبي ليكي زاد النهاردة أكتر ❤️",
+    "مش عارف أعيش من غيرك 😔",
+    "إنتي كل حاجة جميلة في حياتي 🌈",
+    "قلبي دق ليكي دلوقتي 💓",
+    "بحبك من كل قلبي وروحي 🫀",
+    "إنتي معنى السعادة الحقيقية 😊",
+    "ربنا يحفظك لي يا غالية 🙏"
+  ];
+  
+  const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+  addQuickLoveWord(randomMsg);
+}
+
+// أضيفي مؤقت لإضافة رسائل عشوائية كل فترة
+setInterval(() => {
+  if (Math.random() > 0.7 && memories.messages.length < 50) { // 30% فرصة
+    addRandomLoveMessage();
+  }
+}, 3600000); // كل ساعة
+
+// ========== تحسينات أخيرة ==========
+function showQuickAddMenu() {
+  const menu = `
+    <div style="text-align: center;">
+      <h3><i class="fas fa-plus-circle"></i> إضافة سريعة</h3>
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0;">
+        <button onclick="openMusicUpload(); this.parentElement.parentElement.parentElement.remove()">
+          <i class="fas fa-music"></i> أغنية
+        </button>
+        <button onclick="addQuickMessage(); this.parentElement.parentElement.parentElement.remove()">
+          <i class="fas fa-heart"></i> كلمة حب
+        </button>
+        <button onclick="openAddWindow('photo'); this.parentElement.parentElement.parentElement.remove()">
+          <i class="fas fa-camera"></i> صورة
+        </button>
+        <button onclick="addSpecialMessage(); this.parentElement.parentElement.parentElement.remove()">
+          <i class="fas fa-envelope"></i> رسالة
+        </button>
+      </div>
+    </div>
+  `;
+  
+  showSpecialMessage(menu);
+}
+
+// أضيفي زر الإضافة السريعة
+function addQuickAddButton() {
+  const quickAddBtn = document.createElement('button');
+  quickAddBtn.className = 'btn-favorite';
+  quickAddBtn.innerHTML = '<i class="fas fa-bolt"></i> إضافة سريعة';
+  quickAddBtn.style.position = 'fixed';
+  quickAddBtn.style.bottom = '80px';
+  quickAddBtn.style.left = '20px';
+  quickAddBtn.style.zIndex = '1000';
+  quickAddBtn.style.boxShadow = '0 5px 15px rgba(255, 107, 107, 0.4)';
+  quickAddBtn.onclick = showQuickAddMenu;
+  
+  document.body.appendChild(quickAddBtn);
+}
+
+// تفعيل زر الإضافة السريعة
+setTimeout(addQuickAddButton, 2000);
+</script>
+</body>
+</html>
